@@ -2,7 +2,7 @@
 
 A full-stack data application prototype for evaluating UK wind-generation forecasts against measured outturn data. It combines a FastAPI backend, React dashboard, Elexon BMRS API integration, forecast/actual interval matching, and quantitative error metrics.
 
-The project focuses on a specific engineering issue: **avoiding look-ahead bias** when measuring day-ahead forecast quality. It is a portfolio analysis tool, not a live trading or market-decision system. The system quantitatively evaluates the accuracy of National Energy System Operator (NESO) wind generation forecasts against outturn actual generation across the entire month of **January 2026**, strictly eliminating look-ahead bias to reflect actionable day-ahead market purchasing decisions.
+The project focuses on **avoiding look-ahead bias** when measuring day-ahead forecast quality. It analyzes National Energy System Operator (NESO) wind-generation forecasts against outturn data for January 2026. It is a portfolio analysis tool, not a live trading or market-decision system.
 
 ---
 
