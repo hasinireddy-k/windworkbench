@@ -1,6 +1,8 @@
-# UK Wind Forecast Workbench (January 2026)
+# UK Wind Forecast Workbench — January 2026
 
-A production-grade full-stack forecasting intelligence application built for UK energy utility trading and risk management desks. The system quantitatively evaluates the accuracy of National Energy System Operator (NESO) wind generation forecasts against outturn actual generation across the entire month of **January 2026**, strictly eliminating look-ahead bias to reflect actionable day-ahead market purchasing decisions.
+A full-stack data application prototype for evaluating UK wind-generation forecasts against measured outturn data. It combines a FastAPI backend, React dashboard, Elexon BMRS API integration, forecast/actual interval matching, and quantitative error metrics.
+
+The project focuses on a specific engineering issue: **avoiding look-ahead bias** when measuring day-ahead forecast quality. It is a portfolio analysis tool, not a live trading or market-decision system. The system quantitatively evaluates the accuracy of National Energy System Operator (NESO) wind generation forecasts against outturn actual generation across the entire month of **January 2026**, strictly eliminating look-ahead bias to reflect actionable day-ahead market purchasing decisions.
 
 ---
 
@@ -47,7 +49,7 @@ The system selects the latest forecast available to the trader **on or before th
 
 ---
 
-## 3. Verified January 2026 Results (Live Elexon Data)
+## 3. January 2026 Results (as recorded by this project)
 
 Evaluated across all **744 hours (1,488 half-hourly settlement periods)** of January 2026:
 
@@ -58,7 +60,7 @@ Evaluated across all **744 hours (1,488 half-hourly settlement periods)** of Jan
 | **Day-Ahead (D-1 23:59 UTC)** | 744 / 744 | 100.0% | 1,936.5 MW | 2,398.6 MW | +1,780.4 MW | 16.72% |
 | **Latest Available (Look-Ahead Benchmark)** | 744 / 744 | 100.0% | 1,766.9 MW | 2,217.4 MW | +1,634.5 MW | 15.26% |
 
-> **Key Trading Takeaway**: Incorporating intraday updates (look-ahead benchmark) artificially flatters MAE by **~214 MW** and WAPE by **~1.84%**. Day-ahead procurement models must use the **D-1 17:00** or **D-1 12:00** metrics to avoid under-hedging imbalance risk.
+> **Interpretation:** In this dataset and evaluation window, using later intraday forecasts produces lower error metrics than the specified day-ahead cutoffs. This illustrates why forecast publication timestamps must be respected when evaluating a decision-time forecast. The figures are project-reported results for January 2026, not a claim about all periods or trading outcomes.
 
 ---
 
